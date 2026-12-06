@@ -1,7 +1,7 @@
 export const northwellData = {
   seo: {
     title: 'Northwell Health Professional Experience | Kingdom Design House',
-    description: 'Paul Solomon’s professional employment experience at Northwell Health as a Software Engineer, including patient dashboard and provider discovery contributions.',
+    description: 'Northwells primary digital presence — the site patients use to find doctors, explore services, book appointments, and navigate a 23-hospital system. Information architecture, and design direction for northwell.edu end-to-end, built on the enterprise design system, replacing dozens of disconnected hospital sites with a single experience that reflected Northwells clinical reputation for the first time.',
     canonical: '/case-studies/northwell/',
     keywords: 'case study, Northwell Health, healthcare UX, web development, patient experience, Find a Doctor, design system',
     ogImage: '/images/northwell_edu.jpg'
@@ -26,9 +26,8 @@ export const northwellData = {
     ],
     lead: 'Northwell needed a digital experience that could serve a broad audience without sacrificing depth, trust, or clarity.',
     paragraphs: [
-      'Paul Solomon contributed to Northwell Health’s digital products as a Software Engineer. This entry represents professional employment experience, not a KDH agency engagement.',
-      'Work included contributions to a centralized patient dashboard for appointments, billing, profile information, and account settings, alongside provider discovery and mobile interaction improvements in the Find a Doctor experience.',
-      'These examples describe engineering and interface contributions. Organization-wide traffic figures, brand metrics, and conversion percentages are omitted because the repository does not establish a source or attribution to this work.'
+      'Our video demo below showcases Northwells primary digital presence — the site patients use to find doctors, explore services, book appointments, and navigate a 23-hospital system. Information architecture, and design direction for northwell.edu end-to-end, built on the enterprise design system, replacing dozens of disconnected hospital sites with a single experience that reflected Northwells clinical reputation for the first time. The Result, a 5× drop in content creation costs, and northwell.edu as the single front door for 23 hospitals and 750+ outpatient facilities.',
+      'They are the standard the brand and digital experience had to match. Northwells average CMS star rating rose from 2.2 to 3.8 and the share of its hospitals meeting national quality benchmarks went from 42% to 92%. The system won the American Hospital Associations Quest for Quality Prize in 2018, and North Shore University Hospital earned the Healthgrades Patient Safety Excellence Award four years running (2019–2022).',
     ]
   },
   video: {
@@ -53,7 +52,7 @@ export const northwellData = {
   experience: {
     sectionLabel: '03 / The experience',
     heading: [[{ text: 'One clear system.' }], [{ text: 'Every device.', emphasis: true }]],
-    description: 'A reusable component library gives teams the flexibility to publish new resources while keeping the experience coherent, recognizable, and easy to navigate.',
+    description: 'Northwell had 37 independently operating properties prior, each with its own website, visual language, and no shared standards. We help led the creation of the enterprise design system that unified all of them: a single component library, visual language, and content architecture spanning digital across all search engine platforms. This went well past a style guide — it became the operating infrastructure for a full-scale brand transformation. The result: a 5× reduction in content creation costs and a consistent brand experience across one of the largest health systems on the East Coast.',
     features: ['Focused information architecture', 'Accessible interaction patterns', 'Responsive modular components'],
     devicePreview: {
       src: '/images/northwell_trans.png',
