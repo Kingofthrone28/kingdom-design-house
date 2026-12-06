@@ -66,7 +66,7 @@
   }
 
   &__container {
-    max-width: $breakpoint-xl;
+    max-width: $breakpoint-md;
     margin: 0 auto;
     padding: 0 $spacing-lg;
     text-align: center;
@@ -113,16 +113,17 @@
   }
 
   &__headline {
-    margin-bottom: $spacing-3xl;
+    margin-bottom: $spacing-sm;
     font-family: $font-secondary;
 
     &__main,
     &__sub {
-      font-size: $font-6xl;
+      font-size: $font-5xl;
       font-weight: $font-regular;
       color: $primary-white;
       margin: 0;
       line-height: 1.1;
+      text-transform: uppercase;
 
       @media (max-width: $breakpoint-md) {
         font-size: $font-4xl;
@@ -192,8 +193,26 @@
 @media (max-width: $breakpoint-md) {
   .hero {
     min-height: 100vh;
+    min-height: 100svh;
+    // Keep the centered content clear of the fixed navigation and separator.
+    padding: calc(104px + env(safe-area-inset-top)) 0 $spacing-3xl;
+
+    &__container {
+      width: 100%;
+      flex-shrink: 0;
+    }
 
     &__logo {
+      flex-shrink: 0;
+
+      &__image {
+        width: clamp(180px, 50vw, 240px);
+        max-height: none;
+      }
+
+      &__image img {
+        height: auto;
+      }
 
       &__kingdom {
         font-size: $font-5xl;
@@ -210,7 +229,7 @@
     }
 
     &__headline {
-      margin-bottom: $spacing-5xl;
+      margin-bottom: $spacing-lg;
     }
   }
 }
