@@ -1,4 +1,4 @@
-import { inquiryContext, contactHref, normalizePath } from '../utils/acquisition';
+import { inquiryContext, contactHref, normalizePath, classifyReferrer } from '../utils/acquisition';
 import { setAnalyticsConsent, trackAcquisition, trackConfirmedLead, captureAttribution, getAttribution, trackOnce } from '../utils/analytics';
 import { siteData } from '../data/siteData';
 import { buildStructuredData } from '../lib/structuredData';
@@ -29,6 +29,30 @@ describe('approved inquiry context', () => {
 });
 
 describe('consent-aware conversion measurement', () => {
+  test.each([
+    ['https://chatgpt.com/c/private-prompt', 'chatgpt'],
+    ['https://chat.openai.com/', 'chatgpt'],
+    ['https://www.perplexity.ai/search/private', 'perplexity'],
+    ['https://copilot.microsoft.com/', 'copilot'],
+    ['https://gemini.google.com/app/private', 'gemini'],
+    ['https://claude.ai/chat/private', 'claude'],
+    ['https://chatgpt.com.example.org/', 'referral'],
+    ['https://notchatgpt.com/', 'referral'],
+    ['', 'unknown_direct'],
+    ['https://kingdomdesignhouse.com/contact/', 'unknown_direct'],
+  ])('classifies %s without treating missing or lookalike referrers as AI', (referrer, expected) => {
+    expect(classifyReferrer(referrer, 'kingdomdesignhouse.com')).toBe(expected);
+  });
+  test('AI attribution and funnel diagnostics omit prompts, field values, and failure details', () => {
+    document.referrer = 'https://chatgpt.com/c/private-prompt?email=private@example.com';
+    setAnalyticsConsent(true);
+    captureAttribution();
+    for (const event of ['contact_form_start', 'contact_form_error', 'chat_engaged']) {
+      expect(trackAcquisition(event, { service: 'web-design', error: 'private error', message: 'private message' })).toBe(true);
+    }
+    expect(getAttribution().attributionSource).toBe('chatgpt');
+    expect(JSON.stringify(window.gtag.mock.calls)).not.toMatch(/private|chatgpt.com|generate_lead/);
+  });
   test('denied consent emits no events and stores no attribution even if gtag exists', () => {
     captureAttribution();
     trackAcquisition('chat_open', { message: 'private' });
@@ -137,6 +161,7 @@ describe('published content and evidence', () => {
   test('portfolio relationship wording and quantitative claims match available evidence', () => {
     expect(JSON.stringify(getCaseStudy('northwell'))).toContain('Professional employment');
     expect(getCaseStudy('northwell').impact).toBeUndefined();
+    expect(JSON.stringify(getCaseStudy('northwell'))).not.toMatch(/5×|42%|92%|750\+|37 independently|23.hospital/);
     expect(JSON.stringify(getCaseStudy('iin'))).toContain('not a verified KDH agency engagement');
     expect(JSON.stringify(getCaseStudy('iin'))).not.toMatch(/90,000|1 million|30%/);
   });

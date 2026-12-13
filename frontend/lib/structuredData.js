@@ -9,7 +9,7 @@ export function buildStructuredData(page = {}) {
   const websiteId = `${siteUrl}/#website`;
   const pageUrl = toAbsoluteUrl(siteUrl, page.url || '/');
   const webPageId = `${pageUrl}#webpage`;
-  const region = [{ '@type': 'AdministrativeArea', name: 'Long Island, NY' }, { '@type': 'City', name: 'New York City' }];
+  const region = [{ '@type': 'AdministrativeArea', name: 'Nassau County, NY' }, { '@type': 'AdministrativeArea', name: 'Long Island, NY' }, { '@type': 'City', name: 'New York City' }];
   const graph = [
     { '@type': 'WebSite', '@id': websiteId, url: `${siteUrl}/`, name: seoConfig.company.name, publisher: { '@id': orgId } },
     { '@type': 'WebPage', '@id': webPageId, url: pageUrl, name: page.name || seoConfig.company.name, description: page.description || seoConfig.company.description, isPartOf: { '@id': websiteId }, inLanguage: 'en-US' },
@@ -17,7 +17,7 @@ export function buildStructuredData(page = {}) {
       '@type': 'Organization', '@id': orgId, name: seoConfig.company.name,
       legalName: 'Kingdom Design House LLC', url: `${siteUrl}/`, logo: seoConfig.company.logo,
       description: seoConfig.company.description, email: seoConfig.company.email, telephone: '+1-347-927-8846',
-      sameAs: ['https://www.linkedin.com/in/paul-solomon-4a623bba/', 'https://www.instagram.com/kingdom_design_house/'],
+      sameAs: ['https://www.instagram.com/kingdom_design_house/'],
       location: { '@id': lbId },
     },
     {

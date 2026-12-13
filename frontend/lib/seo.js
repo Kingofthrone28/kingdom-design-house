@@ -3,12 +3,14 @@
  * Comprehensive SEO optimization for Kingdom Design House
  */
 
+import siteOrigin from '../data/site/origin.json';
+
 export const seoConfig = {
   "company": {
     "name": "Kingdom Design House",
     "tagline": "Websites, business applications, and AI automation",
-    "description": "Based in Freeport, Kingdom Design House builds websites, business applications, and AI automation for Long Island and NYC businesses. Remote delivery available.",
-    "url": "https://kingdomdesignhouse.com",
+    "description": "Websites, business applications and AI automation for Nassau County, Long Island and NYC. Based in Freeport. Explore our work, pricing and project process.",
+    "url": siteOrigin,
     "logo": "https://kingdomdesignhouse.com/images/kdh_logo.svg",
     "phone": "347.927.8846",
     "email": "info@kingdomdesignhouse.com"
@@ -16,6 +18,7 @@ export const seoConfig = {
   "location": {
     "primary": "Freeport, Long Island, NY",
     "secondary": [
+      "Nassau County, NY",
       "Long Island, NY",
       "New York City"
     ],
@@ -27,12 +30,12 @@ export const seoConfig = {
 // SEO data for each page
 export const pageSeoData = {
   home: {
-    title: "Websites, Business Apps & AI Automation | Long Island & NYC",
-    description: "Based in Freeport, Kingdom Design House builds websites, business applications, and AI automation for Long Island and NYC businesses. Remote delivery available.",
+    title: "Web Development & AI in Long Island",
+    description: "Freeport-based web design and development for Long Island businesses. Explore project examples, package scope, and a consultation with KDH.",
     keywords: "AI Consulting Long Island, Web Development NYC, IT Services New York",
     canonical: "/",
-    ogTitle: "Websites, Business Apps & AI Automation | Long Island & NYC",
-    ogDescription: "Based in Freeport, Kingdom Design House builds websites, business applications, and AI automation for Long Island and NYC businesses. Remote delivery available."
+    ogTitle: "Web Development & AI in Long Island",
+    ogDescription: "Freeport-based web design and development for Long Island businesses. Explore project examples, package scope, and a consultation with KDH."
   },
 
   about: {
@@ -54,11 +57,11 @@ export const pageSeoData = {
   },
 
   webGroup: {
-    title: "Custom Web Design & Development for Long Island Businesses",
+    title: "Web Design & Development in Long Island",
     description: "Websites, web design, business applications, digital marketing, and support. Based in Freeport, serving Long Island and NYC with remote delivery.",
     keywords: "Web Development Long Island, Website Design NYC, WordPress Agency NY",
     canonical: "/web-group/",
-    ogTitle: "Custom Web Design & Development for Long Island Businesses",
+    ogTitle: "Web Design & Development in Long Island",
     ogDescription: "Websites, web design, business applications, digital marketing, and support. Based in Freeport, serving Long Island and NYC with remote delivery."
   },
 
@@ -72,11 +75,11 @@ export const pageSeoData = {
   },
 
   aiGroup: {
-    title: "AI Solutions in Long Island NY",
+    title: "AI Solutions & Automation in Long Island",
     description: "Explore AI assistants and business workflow automation from Freeport for Long Island and NYC. See the Jarvis example, scope, costs, and human handoff.",
     keywords: "AI Solutions NYC, AI Consulting Long Island, Chatbot Developer NY",
     canonical: "/ai-group/",
-    ogTitle: "AI Solutions in Long Island NY",
+    ogTitle: "AI Solutions & Automation in Long Island",
     ogDescription: "Explore AI assistants and business workflow automation from Freeport for Long Island and NYC. See the Jarvis example, scope, costs, and human handoff."
   },
 
@@ -94,52 +97,52 @@ export const pageSeoData = {
 // Service page SEO data
 export const serviceSeoData = {
   webDevelopment: {
-    title: "Custom Web Development: Workflows & Integrations | KDH",
-    description: "Plan rendering, authentication, data ownership and API failure handling for a Long Island or NYC website or application. Review scope, work and pricing.",
+    title: "Custom Web Development in Long Island",
+    description: "Custom websites, customer portals and business applications for Nassau County, Long Island and NYC. Review KDH’s project work, integrations, scope and pricing.",
     keywords: "custom web development nyc, web development nyc, custom website development new york, long island web developer",
     canonical: "/web-group/services/web-development/",
-    ogTitle: "Custom Web Development: Workflows & Integrations | KDH",
-    ogDescription: "Plan rendering, authentication, data ownership and API failure handling for a Long Island or NYC website or application. Review scope, work and pricing.",
+    ogTitle: "Custom Web Development in Long Island",
+    ogDescription: "Custom websites, customer portals and business applications for Nassau County, Long Island and NYC. Review KDH’s project work, integrations, scope and pricing.",
     ogImage: "/images/iin_devices_new.png"
   },
   
   webDesign: {
-    title: "Website Design & Redesign for Long Island Businesses",
+    title: "Web Design & Redesign in Long Island",
     description: "Review landing pages, mobile navigation, search intent and inquiry friction. Explore KDH’s design deliverables, portfolio contributions, scope and pricing.",
     keywords: "Web Design NYC, Responsive Web Design Long Island",
     canonical: "/web-group/services/web-design/",
-    ogTitle: "Website Design & Redesign for Long Island Businesses",
+    ogTitle: "Web Design & Redesign in Long Island",
     ogDescription: "Review landing pages, mobile navigation, search intent and inquiry friction. Explore KDH’s design deliverables, portfolio contributions, scope and pricing.",
     ogImage: "/images/design.png"
   },
 
   digitalMarketing: {
-    title: "Technical SEO, GEO & Lead Measurement | Long Island",
+    title: "Technical SEO & Lead Measurement in Long Island",
     description: "Map search intent to service pages and delivered inquiries. Explore KDH’s technical SEO workflow, local entity checks, AI citation benchmarks and reporting limits.",
     keywords: "Digital Marketing NYC, SEO Agency Long Island, Local SEO New York",
     canonical: "/web-group/services/digital-marketing/",
-    ogTitle: "Technical SEO, GEO & Lead Measurement | Long Island",
+    ogTitle: "Technical SEO & Lead Measurement in Long Island",
     ogDescription: "Map search intent to service pages and delivered inquiries. Explore KDH’s technical SEO workflow, local entity checks, AI citation benchmarks and reporting limits.",
     ogImage: "/images/seo.png"
   },
 
   support: {
-    title: "Website Maintenance: Checks, Scope & Monthly Prices | KDH",
+    title: "Website Maintenance in Long Island",
     description: "Compare website maintenance for Long Island businesses: form delivery, dependencies, errors, content and integration checks, with explicit service boundaries.",
     keywords: "website support and maintenance new york, website maintenance new york, web support nyc, website care long island",
     canonical: "/web-group/services/support/",
-    ogTitle: "Website Maintenance: Checks, Scope & Monthly Prices | KDH",
+    ogTitle: "Website Maintenance in Long Island",
     ogDescription: "Compare website maintenance for Long Island businesses: form delivery, dependencies, errors, content and integration checks, with explicit service boundaries.",
     ogImage: "/images/maintenance.png"
   },
 
   aiDevelopment: {
-    title: "Custom AI Development: RAG, Evaluation & Handoff | KDH",
-    description: "Build a scoped assistant for Long Island or NYC business workflows. Review approved sources, permissions, failure cases, human handoff and the Jarvis demo.",
+    title: "Custom AI Development in Long Island",
+    description: "AI assistants and workflow integrations for Long Island and NYC businesses. Explore the Jarvis demo, approved knowledge sources, human handoff and pricing.",
     keywords: "AI App Development NYC, Automation Software NY",
     canonical: "/ai-group/services/ai-development/",
-    ogTitle: "Custom AI Development: RAG, Evaluation & Handoff | KDH",
-    ogDescription: "Build a scoped assistant for Long Island or NYC business workflows. Review approved sources, permissions, failure cases, human handoff and the Jarvis demo.",
+    ogTitle: "Custom AI Development in Long Island",
+    ogDescription: "AI assistants and workflow integrations for Long Island and NYC businesses. Explore the Jarvis demo, approved knowledge sources, human handoff and pricing.",
     ogImage: "/images/Jarvis.png"
   },
 

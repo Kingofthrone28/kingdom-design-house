@@ -13,7 +13,7 @@ export const iinData = createEditorialCaseStudy({
   services: 'Strategy · UX/UI · Development',
   focus: 'Program discovery · Enrollment',
   heroCopy: 'An engaging education experience that helps future health coaches move from program discovery to confident enrollment.',
-  overview: 'This portfolio entry describes Paul Solomon’s professional contributions at the Institute for Integrative Nutrition, not a verified KDH agency engagement. The work included engineering leadership, technical planning, onboarding, architecture reviews, and software delivery. Contributions included vendor consolidation and enrollment workflows connecting Shopify, HubSpot, and Salesforce, alongside work on search, Q&A, and mobile enrollment. Financial and engagement figures have been omitted because supporting records are not available in this repository.',
+  overview: 'Professional contributions at the Institute for Integrative Nutrition included engineering leadership, technical planning, onboarding, architecture reviews, and software delivery. Contributions included vendor consolidation and enrollment workflows connecting Shopify, HubSpot, and Salesforce, alongside work on search, Q&A, and mobile enrollment.',
   relationship: 'Professional contribution · Agency relationship not verified',
   video: { src: '/videos/iin_vid.mp4', poster: '/images/iin_pic.png' },
   objectives: 'Create an approachable experience that clearly communicates IIN’s programs, educational philosophy, and value while simplifying program discovery and enrollment decisions.',

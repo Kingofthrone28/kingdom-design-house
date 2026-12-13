@@ -6,7 +6,7 @@ export const siteData = {
   company: {
     name: "Kingdom Design House",
     tagline: "Websites, business applications, and AI automation. Based in Freeport, serving Long Island and NYC.",
-    description: "We Build Real AI Automation. Intelligent Agents & Websites through Results,"
+    description: "Web development, business applications, and AI automation for Long Island businesses."
   },
   
   contact: {
@@ -18,7 +18,7 @@ export const siteData = {
   // Contact form configuration
   contactForm: {
     title: "Get Your Free Consultation",
-    subtitle: "Ready to transform your business with technology? Let's discuss your project and how we can help you achieve your goals.",
+    subtitle: "Tell us what you need to build or improve, who will use it, and your timeline. Start with a project inquiry; we can discuss scope and next steps from there.",
     fields: {
       name: {
         label: "Full Name",
@@ -124,7 +124,7 @@ export const siteData = {
         type: "location",
         label: "Service Area",
         value: "Freeport, Long Island, NY",
-        description: "Serving Long Island and NYC • Remote delivery",
+        description: "Serving Nassau County, Long Island and NYC • Remote delivery",
         action: null
       }
     ]
@@ -190,10 +190,10 @@ export const siteData = {
   // Page-specific headlines for unique H1s
   pageHeadlines: {
   "home": {
-    "main": "We Build Real",
-    "highlight": "AI Automation.",
-    "sub": "Intelligent Agents & Websites",
-    "subHighlight": "through Results,"
+    "main": "Web Development &",
+    "highlight": "AI Automation",
+    "sub": "for Long Island",
+    "subHighlight": "Businesses"
   },
   "about": {
     "main": "ABOUT",
@@ -554,7 +554,7 @@ export const siteData = {
     "mainContent": {
       "title": "Build around the tasks your customers and team need to complete.",
       "paragraphs": [
-        "From a service website to a scoped business application, we agree on users, data, permissions, content, and integrations before selecting an implementation approach."
+        "Kingdom Design House builds service websites, customer portals and business applications for Nassau County, Long Island and NYC businesses. Bring us the task your customers or team need to complete; we will define the pages, features and integrations needed to support it."
       ]
     },
     "approach": {
@@ -1612,8 +1612,8 @@ export const siteData = {
           "We review supported APIs, permissions, licensing and export limits before suggesting a new tool or custom build."
         ]
       ],
-      "cta": "Get an AI Workflow Review",
-      "starter": "Repeated document search, inquiry routing, or copying data between systems can justify a review. A low-frequency task with clear rules may need a form or integration rather than a model.",
+      "cta": "Discuss your AI implementation",
+      "starter": "I'd like to discuss an AI implementation. Help me scope one workflow, the systems it would connect, and the checks needed before a pilot.",
       "related": [
         {
           "href": "/ai-group/services/ai-development/",
@@ -1625,6 +1625,47 @@ export const siteData = {
         }
       ],
       "sections": [
+        {
+          "title": "From AI roadmap to a working pilot.",
+          "paragraphs": [
+            "For Long Island and NYC businesses ready to test an idea, the assessment becomes a build brief for one workflow. Production development is a separate engagement, agreed after you review the recommendation."
+          ],
+          "steps": [
+            "Select the workflow: document the current task, frequency, owner, manual effort, and a representative redacted example. Compare AI with simpler automation before choosing a pilot.",
+            "Define integration scope: identify approved source documents, systems, API permissions, and any proposed write actions. Separate required connections from later additions.",
+            "Set acceptance checks: agree on test questions, expected sources, unsupported requests, failure handling, and cost and response-time limits before implementation.",
+            "Assign human review: name the person who checks outputs, approves consequential actions, and handles requests the assistant cannot resolve.",
+            "Hand off to development: provide the workflow map, source inventory, integration requirements, test cases, exclusions, and release criteria. Review pilot results before deciding whether to expand."
+          ],
+          "links": [
+            { "href": "/ai-group/services/ai-development/", "label": "Explore AI development and pilot implementation" }
+          ]
+        },
+        {
+          "title": "A working example: the KDH Jarvis assistant",
+          "paragraphs": [
+            "Jarvis takes visitor questions and conversation context, retrieves KDH reference material, and answers questions about services and project scope. When a visitor requests follow-up, it can pass contact and project details to HubSpot for a person to review.",
+            "The assistant can be wrong. It does not confirm a booked call or replace a person's review of project fit, pricing, or consequential decisions. A Contact path remains available when chat cannot help. This is KDH's own implementation; we have not verified a conversion lift, time saving, or customer outcome for this example."
+          ],
+          "links": [
+            { "href": "/ai-group/solutions/ai-lead-assistant/", "label": "Explore Jarvis, its inputs and handoff" }
+          ]
+        },
+        {
+          "title": "Sample assessment deliverable: an inquiry assistant",
+          "paragraphs": [
+            "This illustrative brief shows the decisions an assessment should document. It is not a completed client assessment or a promise that every workflow needs the same implementation."
+          ],
+          "columns": ["Assessment item", "Illustrative scope"],
+          "rows": [
+            ["Pilot workflow", "Answer service questions using approved material and offer human follow-up when a visitor requests it."],
+            ["Inputs and access", "Approved service descriptions and FAQs with named content owners. Use redacted test inquiries; identify required CRM permissions before connecting it."],
+            ["Actions and review", "Collect only the details needed for a requested follow-up. A person reviews scope and quotes; the assistant cannot commit to price or a booking."],
+            ["Acceptance checks", "Test supported and unsupported questions, outdated sources, missing contact details, duplicate submissions, and CRM failure. Agree pass criteria with the workflow owner before building."],
+            ["Measurement", "Establish a manual baseline, then compare answer correctness, successful handoffs, review effort, response time, and operating cost. Targets remain to be agreed; no improvement is assumed."],
+            ["Development handoff", "Deliver the source inventory, permissions, integration map, test set, exclusions, responsible owners, and release or rollback criteria."]
+          ]
+        },
         {
           "title": "The AI decision framework",
           "columns": [
@@ -1691,7 +1732,7 @@ export const siteData = {
     "mainContent": {
       "title": "Build an assistant around an approved workflow.",
       "paragraphs": [
-        "Define the knowledge sources, permissions, integration requirements, representative test questions, and a human fallback. Retrieval and generated answers still require review; ongoing usage and evaluation are part of the operating plan."
+        "Build an AI assistant that answers questions from approved business information and connects to an agreed workflow. For Long Island and NYC businesses, KDH scopes knowledge sources, integrations, testing and human handoff before implementation. Try Jarvis to explore an example."
       ]
     },
     "approach": {
@@ -2284,11 +2325,11 @@ export const siteData = {
 siteData.destinations = {
   "freeport": {
     "path": "/locations/freeport-ny/",
-    "title": "Websites & AI Automation in Freeport, NY",
+    "title": "Websites & AI Automation in Nassau County, NY",
     "description": "Kingdom Design House is based in Freeport, serving Long Island and NYC with websites, business applications, and AI automation. Remote delivery available.",
     "eyebrow": "Freeport, Long Island, New York",
     "heading": "Based in Freeport. Built around your business.",
-    "intro": "Kingdom Design House builds websites, business applications, and AI automation from Freeport for businesses across Long Island and NYC. Projects can be delivered remotely, with discovery, reviews, and handoff coordinated online. This is our actual base, not a separate regional office network.",
+    "intro": "Based in Freeport in Nassau County, Kingdom Design House builds websites, business applications, and AI automation for businesses across Long Island and NYC. Projects can be delivered remotely, with discovery, reviews, and handoff coordinated online. This is our actual base, not a separate regional office network.",
     "service": "web-development",
     "cta": "location",
     "ctaLabel": "Discuss your Long Island or NYC project",

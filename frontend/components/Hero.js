@@ -6,7 +6,7 @@ import VideoPlayer from './Organisms/VideoPlayer';
 import Button from './Atoms/Button';
 import InquiryCTA from './InquiryCTA';
 
-const Hero = ({ pageHeadline = null, tagline, ctaLabel = 'Book a free consultation' }) => {
+const Hero = ({ pageHeadline = null, tagline, ctaLabel = 'Discuss your project' }) => {
   const { getHeroData } = useSiteData();
   const heroData = getHeroData();
   
@@ -52,7 +52,7 @@ const Hero = ({ pageHeadline = null, tagline, ctaLabel = 'Book a free consultati
 
         {/* Tagline */}
         <p className={styles.hero__tagline}>
-          {tagline || <>Your All-In-One Partner for <span className={styles.hero__headline__highlight}>Web Development / IT / Networking & AI Solutions in Freeport and Long Island NY</span></>}
+          {tagline || <>Based in Freeport, Nassau County. <span className={styles.hero__headline__highlight}>Websites, business applications and AI assistants for Long Island and NYC businesses.</span></>}
         </p>
 
         {/* Main Headline */}

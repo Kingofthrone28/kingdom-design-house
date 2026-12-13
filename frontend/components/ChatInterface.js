@@ -5,7 +5,7 @@ import styles from '../styles/ChatInterface.module.scss';
 import { sendRagChatMessage } from '../utils/index.js';
 import { formatResponse, renderFormattedResponse } from '../utils/responseFormatter.js';
 import { contactHref } from '../utils/acquisition';
-import { sessionRead, sessionWrite, trackAcquisition, trackConfirmedLead, getAttribution } from '../utils/analytics';
+import { sessionRead, sessionWrite, trackAcquisition, trackConfirmedLead, trackOnce, getAttribution } from '../utils/analytics';
 import { newSessionId } from '../utils/inquirySession';
 
 const WELCOME = { role: 'assistant', content: "Hello! I’m Jarvis, Kingdom Design House’s AI assistant. Ask about websites, business applications, AI automation, or pricing. If you want a follow-up, share your business project and contact details. Please don’t send patient information, passwords, or other sensitive data. You can also use Contact to reach KDH directly." };
@@ -21,6 +21,7 @@ export default function ChatInterface({ isOpen, onClose, context = {}, starter =
   const [pageLoadTime] = useState(Date.now());
   const conversationIdRef = useRef(null);
   const inFlight = useRef(false);
+  const successfulReplies = useRef(0);
   const dialogRef = useRef(null);
   const inputRef = useRef(null);
   const messagesRef = useRef(null);
@@ -70,6 +71,10 @@ export default function ChatInterface({ isOpen, onClose, context = {}, starter =
       });
       if (!result.success) throw new Error('Chat unavailable');
       const data = result.data || {};
+      if (typeof data.response === 'string' && data.response.trim()) {
+        successfulReplies.current += 1;
+        if (successfulReplies.current >= 2) trackOnce('chat_engaged', conversationIdRef.current, context);
+      }
       const accepted = data.leadCreated === true && data.hubspotLead?.success === true;
       trackConfirmedLead('chat', conversationIdRef.current, accepted, context);
       setMessages(prev => [...prev, {

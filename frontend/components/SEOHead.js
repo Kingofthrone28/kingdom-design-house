@@ -21,8 +21,9 @@ const SEOHead = ({
   additionalMeta = []
 }) => {
   const companyName = seoConfig.company.name;
-  const fullTitle = title
-    ? (title.toLowerCase().includes(companyName.toLowerCase()) ? title : `${title} | ${companyName}`)
+  const pageTitle = title?.replace(/\s*\|\s*KDH$/i, '');
+  const fullTitle = pageTitle
+    ? (pageTitle.toLowerCase().includes(companyName.toLowerCase()) ? pageTitle : `${pageTitle} | ${companyName}`)
     : companyName;
   const fullCanonical = toAbsoluteUrl(seoConfig.company.url, canonical || '/');
   const fullOgImage = toAbsoluteAssetUrl(seoConfig.company.url, ogImage);

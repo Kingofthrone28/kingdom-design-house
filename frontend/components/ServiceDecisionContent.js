@@ -21,6 +21,7 @@ export default function ServiceDecisionContent({ guide, service, group }) {
         <thead><tr>{section.columns.map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
         <tbody>{section.rows.map(([label, detail]) => <tr key={label}><th scope="row">{label}</th><td>{detail}</td></tr>)}</tbody>
       </table></div>}
+      {section.links?.length > 0 && <nav className={styles.related} aria-label={`${section.title} resources`}>{section.links.map(link => <Link key={link.href} href={link.href}>{link.label} ↗</Link>)}</nav>}
     </section>)}
     <div className={styles.proof}><h3>Relevant work and planning examples</h3>{guide.proof.map(item => <p key={item.href}><Link href={item.href}>{item.label} ↗</Link> — {item.detail}</p>)}</div>
     <h3>How pricing is scoped</h3><p>{guide.pricingBasis}</p>

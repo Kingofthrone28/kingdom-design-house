@@ -4,7 +4,8 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const publication = require('../data/site/publication.json');
 const nextConfig = require('../next.config.js');
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kingdomdesignhouse.com').replace(/\/+$/, '');
+// Public canonical identity is independent of preview/development environment URLs.
+const SITE_URL = require('../data/site/origin.json');
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const redirects = new Set((await nextConfig.redirects()).map(item => item.source));
 const routes = [];

@@ -70,6 +70,7 @@ export default function AgencyGroupLanding({ groupType }) {
           <div className={`${styles.prose} ${styles.parallaxReverse}`}>
             <h3>{presentation.intro.lead}</h3>
             {presentation.intro.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {presentation.intro.links?.length > 0 && <nav className={acquisitionStyles.related} aria-label="Web project examples and service area">{presentation.intro.links.map(link => <Link key={link.href} href={link.href}>{link.label} ↗</Link>)}</nav>}
           </div>
         </div>
       </section>

@@ -1,6 +1,6 @@
-import { inquiryContext, normalizePath, approvedAttribution, CAMPAIGNS } from './acquisition';
+import { inquiryContext, normalizePath, approvedAttribution, CAMPAIGNS, classifyReferrer } from './acquisition';
 export const GA_MEASUREMENT_ID = 'G-BEKZ5DH50B';
-const EVENTS = new Set(['service_cta_click', 'chat_open', 'chat_message_sent', 'demo_request_start', 'generate_lead']);
+const EVENTS = new Set(['service_cta_click', 'contact_form_start', 'contact_form_error', 'chat_open', 'chat_message_sent', 'chat_engaged', 'demo_request_start', 'generate_lead']);
 let analyticsConsent = false;
 const completed = new Set();
 const once = new Set();
@@ -21,15 +21,7 @@ export const getAttribution = () => {
 export const captureAttribution = () => {
   if (!analyticsConsent || sessionRead(ATTRIBUTION_KEY)) return;
   const query = new URLSearchParams(window.location.search);
-  let attributionSource = 'unknown_direct';
-  try {
-    const host = new URL(document.referrer).hostname;
-    if (/(^|\.)google\.[a-z.]+$/.test(host)) attributionSource = 'google';
-    else if (/(^|\.)bing\.com$/.test(host)) attributionSource = 'bing';
-    else if (/(^|\.)linkedin\.com$/.test(host)) attributionSource = 'linkedin';
-    else if (/(^|\.)instagram\.com$/.test(host)) attributionSource = 'instagram';
-    else if (host !== window.location.hostname) attributionSource = 'referral';
-  } catch { /* No referrer remains unknown/direct. */ }
+  const attributionSource = classifyReferrer(document.referrer, window.location.hostname);
   sessionWrite(ATTRIBUTION_KEY, JSON.stringify(approvedAttribution({
     attributionSource,
     attributionCampaign: CAMPAIGNS.includes(query.get('utm_campaign')) ? query.get('utm_campaign') : '',
