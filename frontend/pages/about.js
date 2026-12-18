@@ -7,7 +7,7 @@ import GroupHero from '../components/GroupHero';
 import GroupHeading from '../components/Molecules/GroupHeading';
 import ProcessSteps from '../components/ProcessSteps';
 import WhyChooseUs from '../components/WhyChooseUs';
-import { getAboutData } from '../data/siteData';
+import { getAboutData, getPageHeadline } from '../data/siteData';
 import { pageSeoData } from '../lib/seo';
 import styles from '../styles/About.module.scss';
 
@@ -19,10 +19,10 @@ export default function About() {
   return (
     <>
       <SEOHead {...seoData} />
-      <StructuredData />
+      <StructuredData page={{ url: seoData.canonical, name: seoData.title, description: seoData.description }} />
       
       <Layout>
-        <GroupHero groupName="web-group" />
+        <GroupHero groupName="web-group" pageHeadline={getPageHeadline('about')} />
         <section className={styles.about}>
           <div className={styles.about__container}>
             <div className={styles.about__grid}>
@@ -40,12 +40,12 @@ export default function About() {
               
               {/* Right side - Content */}
               <div className={styles.about__content}>
-                <h1 className={styles.about__title}>
+                <h2 className={styles.about__title}>
                   {title}
-                </h1>
-                <h2 className={styles.about__subTitle}>
-                  {subTitle}
                 </h2>
+                <h3 className={styles.about__subTitle}>
+                  {subTitle}
+                </h3>
                 
                 <div className={styles.about__text}>
                   {content.map((paragraph, index) => (

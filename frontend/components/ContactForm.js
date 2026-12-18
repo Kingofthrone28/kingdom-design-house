@@ -1,13 +1,26 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { useRouter } from 'next/router';
+import { inquiryContext } from '../utils/acquisition';
+import { getAttribution, trackAcquisition, trackConfirmedLead, trackOnce } from '../utils/analytics';
+import { startSubmission, finishSubmission, editSubmission } from '../utils/inquirySession';
 import { GoogleReCaptchaProvider, useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 import { getContactFormData } from '../data/siteData';
 import { handleFormSubmission } from '../utils/formSubmissionService';
 import styles from '../styles/ContactForm.module.scss';
+import processStyles from '../styles/ProcessSteps.module.scss';
 import Button from './Atoms/Button';
 import PhoneIcon from './Atoms/PhoneIcon';
 import EmailIcon from './Atoms/EmailIcon';
 
-const ContactFormInner = () => {
+const ContactFormInner = ({ embedded = false, recaptchaConfigured = true }) => {
+  const Heading = embedded ? 'h2' : 'h1';
+  const SectionHeading = embedded ? 'h3' : 'h2';
+  const DetailHeading = embedded ? 'h4' : 'h3';
+  const router = useRouter();
+  const context = useMemo(() => inquiryContext(router.query), [router.query]);
+  const submissionRef = useRef({ id: null, pending: false, delivered: false });
+  const serviceEdited = useRef(false);
+  const formStarted = useRef(false);
   const { executeRecaptcha } = useGoogleReCaptcha();
   const formConfig = getContactFormData();
   const [formData, setFormData] = useState({
@@ -16,15 +29,29 @@ const ContactFormInner = () => {
     phone: '',
     company: '',
     service: '',
-    message: ''
+    message: '',
+    selfReportedSource: ''
   });
   
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
 
+  useEffect(() => {
+    if (router.isReady && context.service && !serviceEdited.current) {
+      setFormData(prev => ({ ...prev, service: context.service }));
+    }
+    if (router.isReady && context.cta === 'assistant-demo') trackOnce('demo_request_start', 'assistant-demo', context);
+  }, [router.isReady, context]);
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
+    if (!editSubmission(submissionRef.current)) return;
+    if (!formStarted.current) {
+      formStarted.current = true;
+      trackAcquisition('contact_form_start', context);
+    }
+    if (name === 'service') serviceEdited.current = true;
     setFormData(prev => ({
       ...prev,
       [name]: value
@@ -41,6 +68,7 @@ const ContactFormInner = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!startSubmission(submissionRef.current)) return;
     
     // Clear any previous errors
     setErrors({});
@@ -52,8 +80,11 @@ const ContactFormInner = () => {
       email: formData.email?.trim() || '',
       phone: formData.phone?.trim() || '', // Optional field - empty string is valid
       company: formData.company?.trim() || '',
+      message: formData.message?.trim() || '',
+      selfReportedSource: formData.selfReportedSource?.trim() || '',
+      ...context,
       service: formData.service?.trim() || '',
-      message: formData.message?.trim() || ''
+      ...getAttribution()
     };
     
     setIsSubmitting(true);
@@ -75,6 +106,8 @@ const ContactFormInner = () => {
       const result = await handleFormSubmission(formDataWithRecaptcha, formConfig);
       
       if (result.success) {
+        submissionRef.current.delivered = true;
+        trackConfirmedLead('contact_form', submissionRef.current.id, result.notificationDelivered === true, { ...context, service: cleanedFormData.service });
         setSubmitStatus({
           type: 'success',
           message: result.message
@@ -86,9 +119,11 @@ const ContactFormInner = () => {
           phone: '',
           company: '',
           service: '',
-          message: ''
+          message: '',
+          selfReportedSource: ''
         });
       } else {
+        trackAcquisition('contact_form_error', context);
         setErrors(result.errors || {});
         setSubmitStatus({
           type: 'error',
@@ -96,11 +131,13 @@ const ContactFormInner = () => {
         });
       }
     } catch (error) {
+      trackAcquisition('contact_form_error', context);
       setSubmitStatus({
         type: 'error',
-        message: 'An unexpected error occurred. Please try again.'
+        message: 'Your inquiry could not be confirmed. Please try again, or use the email or phone link on this page.'
       });
     } finally {
+      finishSubmission(submissionRef.current, submissionRef.current.delivered);
       setIsSubmitting(false);
     }
   };
@@ -115,6 +152,9 @@ const ContactFormInner = () => {
       value: formData[fieldName],
       onChange: handleInputChange,
       placeholder: fieldConfig.placeholder,
+      autoComplete: { name: 'name', email: 'email', phone: 'tel', company: 'organization' }[fieldName],
+      'aria-invalid': hasError ? true : undefined,
+      'aria-describedby': hasError ? `${fieldId}-error` : undefined,
       className: `${styles.formField__input} ${hasError ? styles['formField__input--error'] : ''}`,
       required: fieldConfig.required || false
       // Note: HTML5 validation is handled by browser, but we override with React validation
@@ -150,7 +190,7 @@ const ContactFormInner = () => {
         )}
         
         {hasError && (
-          <span className={styles.formField__error}>
+          <span id={`${fieldId}-error`} className={styles.formField__error}>
             {errors[fieldName]}
           </span>
         )}
@@ -159,13 +199,20 @@ const ContactFormInner = () => {
   };
 
   return (
-    <section className={styles.contactForm}>
+    <section
+      id={embedded ? 'contact-team' : undefined}
+      aria-labelledby={embedded ? 'contact-team-title' : undefined}
+      className={`${styles.contactForm} ${embedded ? styles['contactForm--embedded'] : ''}`}
+    >
       <div className={styles.contactForm__container}>
         {/* Header */}
         <div className={styles.contactForm__header}>
-          <h1 className={styles.contactForm__title}>
-            {formConfig.title}
-          </h1>
+          <Heading
+            id={embedded ? 'contact-team-title' : undefined}
+            className={embedded ? processStyles.processSteps__title : styles.contactForm__title}
+          >
+            {embedded ? <>Not sure where to start? <span className={processStyles.processSteps__title__highlight}>Contact our team</span></> : formConfig.title}
+          </Heading>
           <p className={styles.contactForm__subtitle}>
             {formConfig.subtitle}
           </p>
@@ -174,7 +221,7 @@ const ContactFormInner = () => {
         <div className={styles.contactForm__content}>
           {/* Contact Information */}
           <div className={styles.contactForm__info}>
-            <h2 className={styles.contactForm__sectionTitle}>Get In Touch</h2>
+            <SectionHeading className={styles.contactForm__sectionTitle}>Get In Touch</SectionHeading>
             <p className={styles.contactForm__sectionDescription}>
               We're here to help you succeed. Reach out to us through any of these channels.
             </p>
@@ -188,7 +235,7 @@ const ContactFormInner = () => {
                     {method.type === 'location' && <span>📍</span>}
                   </div>
                   <div className={styles.contactForm__methodDetails}>
-                    <h3 className={styles.contactForm__methodLabel}>{method.label}</h3>
+                    <DetailHeading className={styles.contactForm__methodLabel}>{method.label}</DetailHeading>
                     {method.action ? (
                       <a 
                         href={method.action} 
@@ -210,7 +257,7 @@ const ContactFormInner = () => {
             </div>
 
             <div className={styles.contactForm__hours}>
-              <h3 className={styles.contactForm__hoursTitle}>{formConfig.businessHours.title}</h3>
+              <DetailHeading className={styles.contactForm__hoursTitle}>{formConfig.businessHours.title}</DetailHeading>
               <div className={styles.contactForm__hoursList}>
                 {formConfig.businessHours.hours.map((hour, index) => (
                   <div key={index} className={styles.contactForm__hourItem}>
@@ -224,10 +271,11 @@ const ContactFormInner = () => {
 
           {/* Contact Form */}
           <div className={styles.contactForm__formSection}>
-            <h2 className={styles.contactForm__sectionTitle}>Send Us a Message</h2>
+            <SectionHeading className={styles.contactForm__sectionTitle}>Send Us a Message</SectionHeading>
+            {!recaptchaConfigured && <p role="status">The inquiry form is temporarily unavailable. Please use the email or phone link on this page to discuss your project.</p>}
             
             {submitStatus && (
-              <div className={`${styles.contactForm__status} ${styles[`contactForm__status--${submitStatus.type}`]}`}>
+              <div role="status" className={`${styles.contactForm__status} ${styles[`contactForm__status--${submitStatus.type}`]}`}>
                 {submitStatus.message}
               </div>
             )}
@@ -245,12 +293,14 @@ const ContactFormInner = () => {
 
               {renderField('service', formConfig.fields.service)}
               {renderField('message', formConfig.fields.message)}
+              {renderField('selfReportedSource', formConfig.fields.selfReportedSource)}
+              <p>For business inquiries only. Please do not include patient information, passwords, or confidential records.</p>
 
               <Button 
                 type="submit" 
                 variant="secondary" 
                 size="large"
-                disabled={isSubmitting}
+                disabled={isSubmitting || !recaptchaConfigured}
               >
                 {isSubmitting ? formConfig.submitButton.loadingText : formConfig.submitButton.text}
               </Button>
@@ -263,12 +313,11 @@ const ContactFormInner = () => {
 };
 
 // Wrapper component with reCAPTCHA provider
-const ContactForm = () => {
+const ContactForm = ({ embedded = false }) => {
   const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 
   if (!recaptchaSiteKey) {
-    console.warn('reCAPTCHA site key not found. Form will work without reCAPTCHA protection.');
-    return <ContactFormInner />;
+    return <ContactFormInner embedded={embedded} recaptchaConfigured={false} />;
   }
 
   return (
@@ -281,7 +330,7 @@ const ContactForm = () => {
         nonce: undefined,
       }}
     >
-      <ContactFormInner />
+      <ContactFormInner embedded={embedded} />
     </GoogleReCaptchaProvider>
   );
 };
