@@ -1,4 +1,5 @@
 import React from 'react';
+import media from '../data/media.json';
 import VideoPlayer from './Organisms/VideoPlayer';
 import styles from '../styles/VideoShowcase.module.scss';
 
@@ -18,7 +19,9 @@ const VideoShowcase = ({ authorityOverview = false, embedded = false }) => {
           <div className={styles.videoShowcase__featured}>
             <VideoPlayer
               src="/videos/jarvis.mp4"
-              poster="/images/jarvis_poster.png"
+              poster={media.jarvis_poster}
+              preload="none"
+              showLoading={false}
               autoplay={false}
               loop={false}
               controls={true}

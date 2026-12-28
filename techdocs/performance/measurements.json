@@ -1,0 +1,128 @@
+{
+  "localBefore": {
+    "390-cold": {
+      "runs": 3,
+      "fcp": 496,
+      "lcp": 496,
+      "cls": 0.2210632129441292,
+      "blocking": 209,
+      "initialTransferredBytes": 3889160,
+      "fullScrollImageBytes": 10386614,
+      "lcpElement": "Homepage logo"
+    },
+    "390-warm": {
+      "runs": 3,
+      "fcp": 204,
+      "lcp": 260,
+      "cls": 0,
+      "blocking": 0,
+      "initialTransferredBytes": 3576,
+      "fullScrollImageBytes": 3175,
+      "lcpElement": "Homepage logo"
+    },
+    "1440-cold": {
+      "runs": 3,
+      "fcp": 468,
+      "lcp": 488,
+      "cls": 0.11367280474376286,
+      "blocking": 198,
+      "initialTransferredBytes": 3950118,
+      "fullScrollImageBytes": 10386614,
+      "lcpElement": "Homepage logo"
+    },
+    "1440-warm": {
+      "runs": 3,
+      "fcp": 204,
+      "lcp": 256,
+      "cls": 0,
+      "blocking": 0,
+      "initialTransferredBytes": 3576,
+      "fullScrollImageBytes": 3175,
+      "lcpElement": "Homepage logo"
+    }
+  },
+  "productionBefore": {
+    "390-cold": {
+      "runs": 3,
+      "fcp": 604,
+      "lcp": 712,
+      "cls": 0.2210632129441292,
+      "blocking": 278,
+      "initialTransferredBytes": 3906370,
+      "fullScrollImageBytes": 10401602,
+      "lcpElement": "Homepage logo"
+    },
+    "390-warm": {
+      "runs": 3,
+      "fcp": 228,
+      "lcp": 232,
+      "cls": 0,
+      "blocking": 29,
+      "initialTransferredBytes": 1325,
+      "fullScrollImageBytes": 1060,
+      "lcpElement": "Homepage logo"
+    },
+    "1440-cold": {
+      "runs": 3,
+      "fcp": 660,
+      "lcp": 712,
+      "cls": 0.11367280474376286,
+      "blocking": 229,
+      "initialTransferredBytes": 3968835,
+      "fullScrollImageBytes": 10401527,
+      "lcpElement": "Homepage logo"
+    },
+    "1440-warm": {
+      "runs": 3,
+      "fcp": 236,
+      "lcp": 288,
+      "cls": 0,
+      "blocking": 14,
+      "initialTransferredBytes": 1351,
+      "fullScrollImageBytes": 1097,
+      "lcpElement": "Homepage logo"
+    }
+  },
+  "localAfter": {
+    "390-cold": {
+      "runs": 3,
+      "fcp": 336,
+      "lcp": 336,
+      "cls": 0,
+      "blocking": 0,
+      "initialTransferredBytes": 472032,
+      "fullScrollImageBytes": 369480,
+      "lcpElement": "Homepage logo"
+    },
+    "390-warm": {
+      "runs": 3,
+      "fcp": 168,
+      "lcp": 168,
+      "cls": 0,
+      "blocking": 0,
+      "initialTransferredBytes": 1378,
+      "fullScrollImageBytes": 976,
+      "lcpElement": "Homepage logo"
+    },
+    "1440-cold": {
+      "runs": 3,
+      "fcp": 340,
+      "lcp": 340,
+      "cls": 0,
+      "blocking": 0,
+      "initialTransferredBytes": 3110136,
+      "fullScrollImageBytes": 374819,
+      "lcpElement": "Homepage logo"
+    },
+    "1440-warm": {
+      "runs": 3,
+      "fcp": 180,
+      "lcp": 180,
+      "cls": 0,
+      "blocking": 0,
+      "initialTransferredBytes": 1378,
+      "fullScrollImageBytes": 976,
+      "lcpElement": "Homepage logo"
+    }
+  }
+}

@@ -1,8 +1,9 @@
+@import 'media';
 @import 'variables';
 
 .servicesSection {
   padding: $spacing-5xl 0;
-  background-image: url(/images/bg-pattern.png);
+  background-image: url($media-bg-pattern);
   scroll-margin-top: 100px; // Offset for fixed header/navbar
 
   @media (max-width: $breakpoint-tablet) {

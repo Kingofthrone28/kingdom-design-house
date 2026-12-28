@@ -8,7 +8,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "jest --config jest.config.js"
+    "test": "jest --config jest.config.js",
+    "media:optimize": "node scripts/optimize-media.cjs",
+    "perf:audit": "node scripts/measure-performance.cjs",
+    "perf:verify": "node scripts/verify-performance.cjs"
   },
   "dependencies": {
     "next": "14.0.0",
@@ -16,10 +19,12 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-google-recaptcha-v3": "^1.11.0",
-    "sass": "^1.92.1"
+    "sass": "^1.92.1",
+    "sharp": "^0.33.5"
   },
   "devDependencies": {
     "eslint": "^8.0.0",
-    "eslint-config-next": "14.0.0"
+    "eslint-config-next": "14.0.0",
+    "playwright": "^1.66.1"
   }
 }

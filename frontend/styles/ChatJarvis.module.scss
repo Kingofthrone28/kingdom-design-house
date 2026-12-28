@@ -1,3 +1,4 @@
+@import 'media';
 @import 'variables';
 
 .chatJarvis {
@@ -186,13 +187,13 @@
     &--left {
       left: 0;
       top: 40%;
-      background-image: url('/images/splash_left.png');
+      background-image: url($media-splash_left);
     }
 
     &--right {
       right: -0;
       top: 40%;
-      background-image: url('/images/splash_right.png');
+      background-image: url($media-splash_right);
     }
 
     svg {

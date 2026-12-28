@@ -1,6 +1,7 @@
 import { createContext, useContext, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
-import ChatInterface from '../components/ChatInterface';
+import dynamic from 'next/dynamic';
+const ChatInterface = dynamic(() => import('../components/ChatInterface'), { ssr: false });
 import { inquiryContext } from '../utils/acquisition';
 import { trackAcquisition, trackOnce } from '../utils/analytics';
 
@@ -9,6 +10,7 @@ export const useJarvis = () => useContext(JarvisContext);
 
 export function JarvisProvider({ children }) {
   const router = useRouter();
+  const [hasOpened, setHasOpened] = useState(false);
   const [isOpen, setOpen] = useState(false);
   const [context, setContext] = useState({});
   const [starter, setStarter] = useState('');
@@ -21,6 +23,7 @@ export function JarvisProvider({ children }) {
     const clean = inquiryContext({ ...values, sourcePath: values.sourcePath || router.asPath });
     setContext(clean);
     setStarter(prompt);
+    setHasOpened(true);
     setOpen(true);
     trackAcquisition('chat_open', clean);
     if (clean.cta === 'assistant-demo') trackOnce('demo_request_start', 'assistant-demo', clean);
@@ -33,6 +36,6 @@ export function JarvisProvider({ children }) {
   };
   return <JarvisContext.Provider value={{ openJarvis, closeJarvis, isOpen }}>
     {children}
-    <ChatInterface isOpen={isOpen} onClose={closeJarvis} context={context} starter={starter} />
+    {hasOpened && <ChatInterface isOpen={isOpen} onClose={closeJarvis} context={context} starter={starter} />}
   </JarvisContext.Provider>;
 }

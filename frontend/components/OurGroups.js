@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import React, { useState } from 'react';
 import styles from '../styles/OurGroups.module.scss';
 import { useSiteData } from '../contexts/SiteDataContext';
@@ -41,16 +42,8 @@ const OurGroups = ({ groupIntent = null }) => {
                 }`}
                 onClick={() => handleGroupClick(group.id)}
               >
-              <div 
-                className={styles.ourGroups__card__logo}
-                style={{ 
-                    backgroundImage: `url(${group.logo})`, 
-                    backgroundPosition: 'center', 
-                    backgroundRepeat: 'no-repeat',
-                    backgroundSize: 'contain',
-                    height: '310px'
-                }}
-              >
+              <div className={styles.ourGroups__card__logo} style={{ position: 'relative', height: '310px' }}>
+                <Image src={group.logo} alt="" fill sizes="(max-width: 768px) 80vw, 310px" style={{ objectFit: 'contain' }} />
               </div>
 
               <p className={styles.ourGroups__card__description}>

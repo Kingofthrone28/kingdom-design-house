@@ -3,7 +3,8 @@ import { useRouter } from 'next/router';
 import { inquiryContext } from '../utils/acquisition';
 import { getAttribution, trackAcquisition, trackConfirmedLead, trackOnce } from '../utils/analytics';
 import { startSubmission, finishSubmission, editSubmission } from '../utils/inquirySession';
-import { GoogleReCaptchaProvider, useGoogleReCaptcha } from 'react-google-recaptcha-v3';
+import dynamic from 'next/dynamic';
+const RecaptchaLoader = dynamic(() => import('./RecaptchaLoader'), { ssr: false });
 import { getContactFormData } from '../data/siteData';
 import { handleFormSubmission } from '../utils/formSubmissionService';
 import styles from '../styles/ContactForm.module.scss';
@@ -12,7 +13,7 @@ import Button from './Atoms/Button';
 import PhoneIcon from './Atoms/PhoneIcon';
 import EmailIcon from './Atoms/EmailIcon';
 
-const ContactFormInner = ({ embedded = false, recaptchaConfigured = true }) => {
+const ContactFormInner = ({ embedded = false, recaptchaConfigured = true, executeRecaptcha, sectionRef, onActivate }) => {
   const Heading = embedded ? 'h2' : 'h1';
   const SectionHeading = embedded ? 'h3' : 'h2';
   const DetailHeading = embedded ? 'h4' : 'h3';
@@ -21,7 +22,6 @@ const ContactFormInner = ({ embedded = false, recaptchaConfigured = true }) => {
   const submissionRef = useRef({ id: null, pending: false, delivered: false });
   const serviceEdited = useRef(false);
   const formStarted = useRef(false);
-  const { executeRecaptcha } = useGoogleReCaptcha();
   const formConfig = getContactFormData();
   const [formData, setFormData] = useState({
     name: '',
@@ -96,6 +96,7 @@ const ContactFormInner = ({ embedded = false, recaptchaConfigured = true }) => {
       }
 
       const recaptchaToken = await executeRecaptcha('contact_form_submit');
+      if (!recaptchaToken) throw new Error('reCAPTCHA returned no token');
       
       // Add reCAPTCHA token to cleaned form data
       const formDataWithRecaptcha = {
@@ -200,6 +201,8 @@ const ContactFormInner = ({ embedded = false, recaptchaConfigured = true }) => {
 
   return (
     <section
+      ref={sectionRef}
+      onFocusCapture={onActivate}
       id={embedded ? 'contact-team' : undefined}
       aria-labelledby={embedded ? 'contact-team-title' : undefined}
       className={`${styles.contactForm} ${embedded ? styles['contactForm--embedded'] : ''}`}
@@ -274,6 +277,7 @@ const ContactFormInner = ({ embedded = false, recaptchaConfigured = true }) => {
             <SectionHeading className={styles.contactForm__sectionTitle}>Send Us a Message</SectionHeading>
             {!recaptchaConfigured && <p role="status">The inquiry form is temporarily unavailable. Please use the email or phone link on this page to discuss your project.</p>}
             
+            {recaptchaConfigured && !executeRecaptcha && <p role="status">Preparing secure submission. If this does not finish, please use the email or phone link above.</p>}
             {submitStatus && (
               <div role="status" className={`${styles.contactForm__status} ${styles[`contactForm__status--${submitStatus.type}`]}`}>
                 {submitStatus.message}
@@ -300,7 +304,7 @@ const ContactFormInner = ({ embedded = false, recaptchaConfigured = true }) => {
                 type="submit" 
                 variant="secondary" 
                 size="large"
-                disabled={isSubmitting || !recaptchaConfigured}
+                disabled={isSubmitting || !recaptchaConfigured || !executeRecaptcha}
               >
                 {isSubmitting ? formConfig.submitButton.loadingText : formConfig.submitButton.text}
               </Button>
@@ -312,27 +316,25 @@ const ContactFormInner = ({ embedded = false, recaptchaConfigured = true }) => {
   );
 };
 
-// Wrapper component with reCAPTCHA provider
+// Keep the form mounted while the independent verification provider loads.
 const ContactForm = ({ embedded = false }) => {
   const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
-
-  if (!recaptchaSiteKey) {
-    return <ContactFormInner embedded={embedded} recaptchaConfigured={false} />;
-  }
-
-  return (
-    <GoogleReCaptchaProvider
-      reCaptchaKey={recaptchaSiteKey}
-      scriptProps={{
-        async: false,
-        defer: false,
-        appendTo: "head",
-        nonce: undefined,
-      }}
-    >
-      <ContactFormInner embedded={embedded} />
-    </GoogleReCaptchaProvider>
-  );
+  const sectionRef = useRef(null);
+  const [active, setActive] = useState(false);
+  const [executeRecaptcha, setExecuteRecaptcha] = useState();
+  useEffect(() => {
+    if (!recaptchaSiteKey || active) return;
+    if (!('IntersectionObserver' in window)) { setActive(true); return; }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { setActive(true); observer.disconnect(); }
+    }, { rootMargin: '400px' });
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, [active, recaptchaSiteKey]);
+  return <>
+    <ContactFormInner embedded={embedded} recaptchaConfigured={Boolean(recaptchaSiteKey)} executeRecaptcha={executeRecaptcha} sectionRef={sectionRef} onActivate={() => setActive(true)} />
+    {active && recaptchaSiteKey && <RecaptchaLoader siteKey={recaptchaSiteKey} onReady={setExecuteRecaptcha} />}
+  </>;
 };
 
 export default ContactForm;
