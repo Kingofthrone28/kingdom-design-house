@@ -14,7 +14,7 @@ const VideoPlayer = ({
   className = '',
   width = '100%',
   height = 'auto',
-  preload = 'auto',
+  preload = 'none',
   onPlay,
   onPause,
   onEnded,
@@ -24,6 +24,17 @@ const VideoPlayer = ({
   const [isLoading, setIsLoading] = useState(showLoading);
   const [hasError, setHasError] = useState(false);
   const videoRef = useRef(null);
+  const containerRef = useRef(null);
+  const [posterVisible, setPosterVisible] = useState(false);
+  React.useEffect(() => {
+    if (!poster) return;
+    if (!('IntersectionObserver' in window)) { setPosterVisible(true); return; }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { setPosterVisible(true); observer.disconnect(); }
+    }, { rootMargin: '300px' });
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, [poster]);
 
   // Fallback timeout to hide loading spinner
   React.useEffect(() => {
@@ -75,7 +86,7 @@ const VideoPlayer = ({
       if (isPlaying) {
         videoRef.current.pause();
       } else {
-        videoRef.current.play();
+        videoRef.current.play()?.catch(() => setIsPlaying(false));
       }
     }
   };
@@ -111,6 +122,7 @@ const VideoPlayer = ({
 
   return (
     <div 
+      ref={containerRef}
       className={`${styles.videoPlayer} ${className}`}
       style={{ width, height }}
     >
@@ -118,7 +130,7 @@ const VideoPlayer = ({
         ref={videoRef}
         className={styles.videoPlayer__video}
         src={src}
-        poster={poster}
+        poster={posterVisible ? poster : undefined}
         autoPlay={autoplay}
         loop={loop}
         muted={muted}

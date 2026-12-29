@@ -9,11 +9,15 @@ export const agencyGroupPresentation = {
     intro: {
       label: 'A full-service web partner',
       title: ['From first', 'impression to', 'lasting growth.'],
-      lead: 'A strong digital presence works as one system—not a collection of disconnected deliverables.',
+      lead: 'Web design for Nassau County businesses',
       paragraphs: [
-        'We align brand, audience, content, and user journeys before design decisions are made, creating purposeful experiences that earn attention and guide action.',
+        'Based in Freeport, KDH helps Nassau County and Long Island businesses plan and build websites around their services, customer questions, and inquiry process. We define the page structure, mobile experience, content needs, and project scope before design and development.',
         'Modern development turns that strategy into fast, scalable platforms with clean architecture, responsive behavior, and technical foundations built for search.',
         'After launch, technical SEO, performance optimization, security updates, and ongoing support keep the experience visible, reliable, and ready to grow.'
+      ],
+      links: [
+        { href: '/case-studies/', label: 'Explore website project examples' },
+        { href: '/locations/freeport-ny/', label: 'Our Freeport base and service area' }
       ]
     },
     services: {

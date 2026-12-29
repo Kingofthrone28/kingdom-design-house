@@ -4,28 +4,29 @@ import SEOHead from '../components/SEOHead';
 import StructuredData from '../components/StructuredData';
 import Hero from '../components/Hero';
 import OurGroups from '../components/OurGroups';
-import ServicesSection from '../components/Organisms/ServicesSection';
+import FeaturedProjects from '../components/Organisms/FeaturedProjects';
 import ProcessSteps from '../components/ProcessSteps';
+import PricingTeaser from '../components/Organisms/PricingTeaser';
+import ContactForm from '../components/ContactForm';
 import ChatJarvis from '../components/ChatJarvis';
 import WhyChooseUs from '../components/WhyChooseUs';
 import { pageSeoData } from '../lib/seo';
-import VideoShowcase from '../components/VideoShowcase';
+import { getPageHeadline } from '../data/siteData';
 export default function Home() {
   const seoData = pageSeoData.home;
   
   return (
     <>
       <SEOHead {...seoData} />
-      <StructuredData />
-      
+      <StructuredData page={{ url: seoData.canonical, name: seoData.title, description: seoData.description }} />
       <Layout>
-        <Hero />
-        <OurGroups groupIntent="Web, AI & IT Services in Long Island NY" />
-        <ServicesSection />
-        <VideoShowcase />
-        <ProcessSteps />
+        <Hero pageHeadline={getPageHeadline('home')} />
         <ChatJarvis />
-        <WhyChooseUs />
+        <FeaturedProjects />
+        <OurGroups />
+        <ProcessSteps />
+        <PricingTeaser />
+        <ContactForm embedded />
       </Layout>
     </>
   );

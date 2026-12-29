@@ -1,0 +1,158 @@
+{
+  "checkedDate": "2026-12-12",
+  "method": "Read-only GET, redirects not followed; production remains unchanged",
+  "results": [
+    {
+      "url": "https://kingdomdesignhouse.com/",
+      "status": [
+        "HTTP/2 200 "
+      ],
+      "location": [],
+      "xRobotsTag": [],
+      "title": "Websites, Business Apps &amp; AI Automation | Long Island &amp; NYC | Kingdom Design House"
+    },
+    {
+      "url": "https://kingdomdesignhouse.com/web-group",
+      "status": [
+        "HTTP/2 308 "
+      ],
+      "location": [
+        "location: /web-group/"
+      ],
+      "xRobotsTag": []
+    },
+    {
+      "url": "https://kingdomdesignhouse.com/web-group/services/web-development/",
+      "status": [
+        "HTTP/2 200 "
+      ],
+      "location": [],
+      "xRobotsTag": [],
+      "title": "Custom Web Development: Workflows &amp; Integrations | KDH | Kingdom Design House"
+    },
+    {
+      "url": "https://kingdomdesignhouse.com/ai-group/services/ai-development/",
+      "status": [
+        "HTTP/2 200 "
+      ],
+      "location": [],
+      "xRobotsTag": [],
+      "title": "Custom AI Development: RAG, Evaluation &amp; Handoff | KDH | Kingdom Design House"
+    },
+    {
+      "url": "https://kingdomdesignhouse.com/locations/freeport-ny/",
+      "status": [
+        "HTTP/2 200 "
+      ],
+      "location": [],
+      "xRobotsTag": [],
+      "title": "Websites &amp; AI Automation in Freeport, NY | Kingdom Design House"
+    },
+    {
+      "url": "https://kingdomdesignhouse.com/contact/",
+      "status": [
+        "HTTP/2 200 "
+      ],
+      "location": [],
+      "xRobotsTag": [],
+      "title": "Contact Us | Get Your Free Consultation | Kingdom Design House"
+    },
+    {
+      "url": "https://kingdomdesignhouse.com/case-studies/northwell-concept/",
+      "status": [
+        "HTTP/2 308 "
+      ],
+      "location": [
+        "location: /case-studies/northwell/"
+      ],
+      "xRobotsTag": []
+    },
+    {
+      "url": "https://kingdomdesignhouse.com/ai-group/solutions/crm-automation/",
+      "status": [
+        "HTTP/2 404 "
+      ],
+      "location": [],
+      "xRobotsTag": [],
+      "title": "404: This page could not be found"
+    },
+    {
+      "url": "https://kingdomdesignhouse.com/seo-audit-missing-page/",
+      "status": [
+        "HTTP/2 404 "
+      ],
+      "location": [],
+      "xRobotsTag": [],
+      "title": "404: This page could not be found"
+    },
+    {
+      "url": "https://kingdomdesignhouse.com/robots.txt",
+      "status": [
+        "HTTP/2 200 "
+      ],
+      "location": [],
+      "xRobotsTag": [],
+      "robots": "User-agent: *\nAllow: /\n\n# Canonical URL\nHost: kingdomdesignhouse.com\n\n# Sitemap\nSitemap: https://kingdomdesignhouse.com/sitemap.xml\n\n# Disallow problematic paths\nDisallow: /api/\nDisallow: /.netlify/\n"
+    },
+    {
+      "url": "https://kingdomdesignhouse.com/sitemap.xml",
+      "status": [
+        "HTTP/2 200 "
+      ],
+      "location": [],
+      "xRobotsTag": [],
+      "urls": [
+        "https://kingdomdesignhouse.com/",
+        "https://kingdomdesignhouse.com/about/",
+        "https://kingdomdesignhouse.com/ai-group/",
+        "https://kingdomdesignhouse.com/ai-group/services/ai-consulting/",
+        "https://kingdomdesignhouse.com/ai-group/services/ai-development/",
+        "https://kingdomdesignhouse.com/ai-group/services/ai-support/",
+        "https://kingdomdesignhouse.com/ai-group/solutions/ai-lead-assistant/",
+        "https://kingdomdesignhouse.com/case-studies/",
+        "https://kingdomdesignhouse.com/case-studies/daremd/",
+        "https://kingdomdesignhouse.com/case-studies/dermcare/",
+        "https://kingdomdesignhouse.com/case-studies/iin/",
+        "https://kingdomdesignhouse.com/case-studies/northwell/",
+        "https://kingdomdesignhouse.com/contact/",
+        "https://kingdomdesignhouse.com/guides/business-network-review/",
+        "https://kingdomdesignhouse.com/guides/custom-ai-assistant-vs-chatbot/",
+        "https://kingdomdesignhouse.com/guides/search-and-lead-measurement/",
+        "https://kingdomdesignhouse.com/guides/web-project-planning/",
+        "https://kingdomdesignhouse.com/industries/healthcare-websites/",
+        "https://kingdomdesignhouse.com/locations/freeport-ny/",
+        "https://kingdomdesignhouse.com/network-group/",
+        "https://kingdomdesignhouse.com/network-group/services/network-design/",
+        "https://kingdomdesignhouse.com/network-group/services/network-optimization/",
+        "https://kingdomdesignhouse.com/network-group/services/network-support/",
+        "https://kingdomdesignhouse.com/pricing/",
+        "https://kingdomdesignhouse.com/services/",
+        "https://kingdomdesignhouse.com/web-group/",
+        "https://kingdomdesignhouse.com/web-group/services/digital-marketing/",
+        "https://kingdomdesignhouse.com/web-group/services/support/",
+        "https://kingdomdesignhouse.com/web-group/services/web-design/",
+        "https://kingdomdesignhouse.com/web-group/services/web-development/"
+      ]
+    },
+    {
+      "url": "http://kingdomdesignhouse.com/",
+      "status": [
+        "HTTP/1.0 308 Permanent Redirect"
+      ],
+      "location": [
+        "Location: https://kingdomdesignhouse.com/"
+      ],
+      "xRobotsTag": []
+    },
+    {
+      "url": "https://www.kingdomdesignhouse.com/",
+      "status": [
+        "HTTP/2 308 "
+      ],
+      "location": [
+        "location: https://kingdomdesignhouse.com/"
+      ],
+      "xRobotsTag": []
+    }
+  ]
+}

@@ -1,7 +1,8 @@
+@import 'media';
 @import 'variables';
 
 .processSteps {
-  background-image: url(/images/bg-pattern.png);
+  background-image: url($media-bg-pattern);
   padding: $spacing-4xl 0;
   position: relative;
   overflow: hidden;

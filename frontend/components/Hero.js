@@ -2,11 +2,11 @@ import React from 'react';
 import NextImage from 'next/image';
 import styles from '../styles/Hero.module.scss';
 import { useSiteData } from '../contexts/SiteDataContext';
-import VideoPlayer from './Organisms/VideoPlayer';
+import HeroBackground from './HeroBackground';
 import Button from './Atoms/Button';
-import Link from 'next/link';
+import InquiryCTA from './InquiryCTA';
 
-const Hero = ({ pageHeadline = null }) => {
+const Hero = ({ pageHeadline = null, tagline, ctaLabel = 'Discuss your project' }) => {
   const { getHeroData } = useSiteData();
   const heroData = getHeroData();
   
@@ -21,17 +21,7 @@ const Hero = ({ pageHeadline = null }) => {
   return (
     <section className={styles.hero}>
       <div className={styles.hero__video}>
-        <VideoPlayer
-          src="/videos/kdh_promo.mp4"
-          autoplay
-          loop
-          muted
-          controls={false}
-          showOverlay={false}
-          showLoading={false}
-          width="100%"
-          height="100%"
-        />
+        <HeroBackground />
       </div>
 
       <div className={styles.hero__overlay} />
@@ -52,7 +42,7 @@ const Hero = ({ pageHeadline = null }) => {
 
         {/* Tagline */}
         <p className={styles.hero__tagline}>
-          Your All-In-One Partner for <span className={styles.hero__headline__highlight}>Web Development / IT / Networking & AI Solutions in NY</span>
+          {tagline || <>Based in Freeport, Nassau County. <span className={styles.hero__headline__highlight}>Websites, business applications and AI assistants for Long Island and NYC businesses.</span></>}
         </p>
 
         {/* Main Headline */}
@@ -65,13 +55,8 @@ const Hero = ({ pageHeadline = null }) => {
             <span className={styles.hero__headline__highlight}>{subHighlight}</span>
           </h1>
         </div>
+        <InquiryCTA cta="hero" label={ctaLabel} starter="I would like to discuss a website, business application, or AI automation project." />
       </div>
-
-      {/* CTA Button */}
-      
-        <Button href="/case-studies/" variant="secondary" size="large">
-          Discover Our Work
-        </Button>
 
       {/* Diagonal Separator */}
       <div className={styles.hero__separator}/>

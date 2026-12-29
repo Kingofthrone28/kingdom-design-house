@@ -1,0 +1,489 @@
+{
+  "checkedAt": "2026-12-12T23:38:49.254Z",
+  "eligibleRoutes": 30,
+  "failures": [],
+  "warnings": [],
+  "pages": [
+    {
+      "route": "/",
+      "title": "Web Development & AI in Long Island | Kingdom Design House",
+      "description": "Freeport-based web design and development for Long Island businesses. Explore project examples, package scope, and a consultation with KDH.",
+      "canonical": "https://kingdomdesignhouse.com/",
+      "h1": [
+        "Web Development & AI Automation for Long Island Businesses"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/about/",
+      "title": "About Kingdom Design House",
+      "description": "Learn how our Long Island-based tech team builds AI, web & network solutions for businesses across NYC & beyond.",
+      "canonical": "https://kingdomdesignhouse.com/about/",
+      "h1": [
+        "ABOUT KINGDOM DESIGN HOUSE"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/ai-group/",
+      "title": "AI Solutions & Automation in Long Island | Kingdom Design House",
+      "description": "Explore AI assistants and business workflow automation from Freeport for Long Island and NYC. See the Jarvis example, scope, costs, and human handoff.",
+      "canonical": "https://kingdomdesignhouse.com/ai-group/",
+      "h1": [
+        "A I S O L U T I O N S & A U T O M A T I O N S E R V I C E S I N L O N G I S L A N D & N Y C"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/ai-group/services/ai-consulting/",
+      "title": "AI Consulting: Decide What to Automate | Long Island & NYC | Kingdom Design House",
+      "description": "Compare AI with rules-based automation. Review workflows, sources, human approvals, MVP scope and operating costs before deciding what to build with KDH.",
+      "canonical": "https://kingdomdesignhouse.com/ai-group/services/ai-consulting/",
+      "h1": [
+        "AI CONSULTING FOR LONG ISLAND & NYC BUSINESSES A I C O N S U L T I N G F O R L O N G I S L A N D & N Y C B U S I N E S S E S"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/ai-group/services/ai-development/",
+      "title": "Custom AI Development in Long Island | Kingdom Design House",
+      "description": "AI assistants and workflow integrations for Long Island and NYC businesses. Explore the Jarvis demo, approved knowledge sources, human handoff and pricing.",
+      "canonical": "https://kingdomdesignhouse.com/ai-group/services/ai-development/",
+      "h1": [
+        "CUSTOM AI DEVELOPMENT FOR LONG ISLAND & NYC BUSINESSES C U S T O M A I D E V E L O P M E N T F O R L O N G I S L A N D & N Y C B U S I N E S S E S"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/ai-group/services/ai-support/",
+      "title": "AI Assistant Support, Evaluation & Monitoring | Kingdom Design House",
+      "description": "Review retrieval failures, unsupported answers, integrations and usage costs. Plan knowledge updates, regression evaluation and escalation for your AI assistant.",
+      "canonical": "https://kingdomdesignhouse.com/ai-group/services/ai-support/",
+      "h1": [
+        "AI ASSISTANT SUPPORT, EVALUATION & MONITORING FOR LONG ISLAND & NYC A I A S S I S T A N T S U P P O R T , E V A L U A T I O N & M O N I T O R I N G F O R L O N G I S L A N D & N Y C"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/ai-group/solutions/ai-lead-assistant/",
+      "title": "AI Lead Assistant & Jarvis Demo | Long Island & NYC | Kingdom Design House",
+      "description": "Try Jarvis, KDH’s working AI assistant for service questions and business inquiry handoff. Learn how qualification, HubSpot delivery, costs, and limitations work.",
+      "canonical": "https://kingdomdesignhouse.com/ai-group/solutions/ai-lead-assistant/",
+      "h1": [
+        "A service conversation with a clear next step. A s e r v i c e c o n v e r s a t i o n w i t h a c l e a r n e x t s t e p ."
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/case-studies/",
+      "title": "Discover Our Work | Case Studies | Kingdom Design House",
+      "description": "Explore website projects and professional contributions, including David Dare MD, DermCare, IIN, and Northwell employment experience.",
+      "canonical": "https://kingdomdesignhouse.com/case-studies/",
+      "h1": [
+        "Discover Our Work"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/case-studies/daremd/",
+      "title": "David Dare MD Case Study | Kingdom Design House",
+      "description": "Review the David Dare MD portfolio contribution: responsive website structure, treatment information, and appointment pathways.",
+      "canonical": "https://kingdomdesignhouse.com/case-studies/daremd/",
+      "h1": [
+        "David Dare MD"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/case-studies/dermcare/",
+      "title": "DermCare Management Case Study | Kingdom Design House",
+      "description": "Review the DermCare Management portfolio contribution: service navigation, physician-focused content, and responsive templates.",
+      "canonical": "https://kingdomdesignhouse.com/case-studies/dermcare/",
+      "h1": [
+        "DermCare Management"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/case-studies/iin/",
+      "title": "Institute for Integrative Nutrition Contributions | Kingdom Design House",
+      "description": "Review Paul Solomon’s professional engineering and enrollment workflow contributions at IIN, with the engagement context stated explicitly.",
+      "canonical": "https://kingdomdesignhouse.com/case-studies/iin/",
+      "h1": [
+        "Integrative Nutrition"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/case-studies/northwell/",
+      "title": "Northwell Health Professional Experience | Kingdom Design House",
+      "description": "Explore Paul Solomon’s software engineering experience at Northwell Health: healthcare navigation, responsive interfaces and modular components.",
+      "canonical": "https://kingdomdesignhouse.com/case-studies/northwell/",
+      "h1": [
+        "Northwell Health"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/contact/",
+      "title": "Contact Us | Get Your Free Consultation | Kingdom Design House",
+      "description": "Ready to start your project? Contact Kingdom Design House for a free consultation. Based in Freeport, serving Long Island and NYC with remote delivery.",
+      "canonical": "https://kingdomdesignhouse.com/contact/",
+      "h1": [
+        "Get Your Free Consultation"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/guides/custom-ai-assistant-vs-chatbot/",
+      "title": "Custom AI Assistant vs Chatbot: Fit, Costs & Maintenance | Kingdom Design House",
+      "description": "Compare fixed-flow chatbots and custom AI assistants by task fit, setup, operating costs, integrations, maintenance, and human oversight. Includes the Jarvis example.",
+      "canonical": "https://kingdomdesignhouse.com/guides/custom-ai-assistant-vs-chatbot/",
+      "h1": [
+        "Custom AI assistant or chatbot? Start with the task. C u s t o m A I a s s i s t a n t o r c h a t b o t ? S t a r t w i t h t h e t a s k ."
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/industries/healthcare-websites/",
+      "title": "Healthcare Website Design & Development | Long Island & NYC | Kingdom Design House",
+      "description": "Plan a clear healthcare business website using David Dare MD and DermCare Management portfolio examples. KDH is based in Freeport, serving Long Island and NYC.",
+      "canonical": "https://kingdomdesignhouse.com/industries/healthcare-websites/",
+      "h1": [
+        "Help visitors find the right information. H e l p v i s i t o r s f i n d t h e r i g h t i n f o r m a t i o n ."
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/locations/freeport-ny/",
+      "title": "Websites & AI Automation in Nassau County, NY | Kingdom Design House",
+      "description": "Kingdom Design House is based in Freeport, serving Long Island and NYC with websites, business applications, and AI automation. Remote delivery available.",
+      "canonical": "https://kingdomdesignhouse.com/locations/freeport-ny/",
+      "h1": [
+        "Based in Freeport. Built around your business. B a s e d i n F r e e p o r t . B u i l t a r o u n d y o u r b u s i n e s s ."
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/network-group/",
+      "title": "Network Design & IT Support NY | Kingdom Design House",
+      "description": "Reliable network architecture & IT support for NY businesses. Serving Long Island & NYC since 2020.",
+      "canonical": "https://kingdomdesignhouse.com/network-group/",
+      "h1": [
+        "I T N E T W O R K D E S I G N & S U P P O R T S E R V I C E S I N L O N G I S L A N D & N Y C"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/network-group/services/network-design/",
+      "title": "Network Architecture & Office Infrastructure Planning | Kingdom Design House",
+      "description": "Plan routing, switching, Wi-Fi, VLANs and failover for a Long Island or NYC office. Review equipment reuse, architecture examples, deliverables and cost drivers.",
+      "canonical": "https://kingdomdesignhouse.com/network-group/services/network-design/",
+      "h1": [
+        "BUSINESS NETWORK DESIGN & INFRASTRUCTURE PLANNING FOR LONG ISLAND & NYC B U S I N E S S N E T W O R K D E S I G N & I N F R A S T R U C T U R E P L A N N I N G F O R L O N G I S L A N D & N Y C"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/network-group/services/network-optimization/",
+      "title": "Business Wi-Fi & Network Optimization | Long Island & NYC | Kingdom Design House",
+      "description": "Diagnose coverage, contention and capacity with baseline RF and network measurements. Compare post-change tests, speed-test limits and optimization scope.",
+      "canonical": "https://kingdomdesignhouse.com/network-group/services/network-optimization/",
+      "h1": [
+        "BUSINESS WI-FI & NETWORK OPTIMIZATION FOR LONG ISLAND & NYC B U S I N E S S W I - F I & N E T W O R K O P T I M I Z A T I O N F O R L O N G I S L A N D & N Y C"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/network-group/services/network-support/",
+      "title": "Business Network Support | Long Island & NYC | Kingdom Design House",
+      "description": "Review router, switch and Wi-Fi support with KDH. See incident triage, DNS/DHCP checks, service-hour boundaries, vendor dependencies and monthly pricing.",
+      "canonical": "https://kingdomdesignhouse.com/network-group/services/network-support/",
+      "h1": [
+        "BUSINESS NETWORK SUPPORT FOR LONG ISLAND & NYC B U S I N E S S N E T W O R K S U P P O R T F O R L O N G I S L A N D & N Y C"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/pricing/",
+      "title": "Pricing for Web & AI Services | Kingdom Design House",
+      "description": "Flexible pricing for web development, AI & network solutions serving NYC and Long Island businesses.",
+      "canonical": "https://kingdomdesignhouse.com/pricing/",
+      "h1": [
+        "Web, AI and Network Service Pricing"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/services/",
+      "title": "Web Development & AI Automation for Long Island Businesses | Kingdom Design House",
+      "description": "Explore websites, portals, AI workflows and business networking from KDH. Compare use cases, relevant work and the next step for your Long Island business.",
+      "canonical": "https://kingdomdesignhouse.com/services/",
+      "h1": [
+        "WEB DEVELOPMENT & AI AUTOMATION FOR LONG ISLAND BUSINESSES"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/web-group/",
+      "title": "Web Design & Development in Long Island | Kingdom Design House",
+      "description": "Websites, web design, business applications, digital marketing, and support. Based in Freeport, serving Long Island and NYC with remote delivery.",
+      "canonical": "https://kingdomdesignhouse.com/web-group/",
+      "h1": [
+        "W E B D E V E L O P M E N T & D E S I G N S E R V I C E S I N L O N G I S L A N D & N Y C"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/web-group/services/digital-marketing/",
+      "title": "Technical SEO & Lead Measurement in Long Island | Kingdom Design House",
+      "description": "Map search intent to service pages and delivered inquiries. Explore KDH’s technical SEO workflow, local entity checks, AI citation benchmarks and reporting limits.",
+      "canonical": "https://kingdomdesignhouse.com/web-group/services/digital-marketing/",
+      "h1": [
+        "TECHNICAL SEO & ORGANIC GROWTH FOR LONG ISLAND BUSINESSES T E C H N I C A L S E O & O R G A N I C G R O W T H F O R L O N G I S L A N D B U S I N E S S E S"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/web-group/services/support/",
+      "title": "Website Maintenance in Long Island | Kingdom Design House",
+      "description": "Compare website maintenance for Long Island businesses: form delivery, dependencies, errors, content and integration checks, with explicit service boundaries.",
+      "canonical": "https://kingdomdesignhouse.com/web-group/services/support/",
+      "h1": [
+        "WEBSITE MAINTENANCE & SUPPORT FOR LONG ISLAND BUSINESSES W E B S I T E M A I N T E N A N C E & S U P P O R T F O R L O N G I S L A N D B U S I N E S S E S"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/web-group/services/web-design/",
+      "title": "Web Design & Redesign in Long Island | Kingdom Design House",
+      "description": "Review landing pages, mobile navigation, search intent and inquiry friction. Explore KDH’s design deliverables, portfolio contributions, scope and pricing.",
+      "canonical": "https://kingdomdesignhouse.com/web-group/services/web-design/",
+      "h1": [
+        "WEBSITE DESIGN & REDESIGN FOR LONG ISLAND BUSINESSES W E B S I T E D E S I G N & R E D E S I G N F O R L O N G I S L A N D B U S I N E S S E S"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/web-group/services/web-development/",
+      "title": "Custom Web Development in Long Island | Kingdom Design House",
+      "description": "Custom websites, customer portals and business applications for Nassau County, Long Island and NYC. Review KDH’s project work, integrations, scope and pricing.",
+      "canonical": "https://kingdomdesignhouse.com/web-group/services/web-development/",
+      "h1": [
+        "CUSTOM WEB DEVELOPMENT FOR LONG ISLAND & NYC C U S T O M W E B D E V E L O P M E N T F O R L O N G I S L A N D & N Y C"
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/guides/business-network-review/",
+      "title": "Business Network Review: Devices, Segmentation & Incidents | Kingdom Design House",
+      "description": "Prepare a network review with device, ISP, VLAN, Wi-Fi and incident checklists. Includes an illustrative small-business network, not a customer deployment.",
+      "canonical": "https://kingdomdesignhouse.com/guides/business-network-review/",
+      "h1": [
+        "Prepare for a business network review. R e v i e w t h e d e v i c e s . T r a c e t h e p a t h . P l a n t h e c h a n g e ."
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/guides/search-and-lead-measurement/",
+      "title": "Search Traffic, Delivered Inquiries & Qualified Leads | Kingdom Design House",
+      "description": "Separate impressions, clicks, CTA engagement, confirmed inquiry delivery and revenue. Plan Search Console, GA4 and AI citation reporting without ranking guarantees.",
+      "canonical": "https://kingdomdesignhouse.com/guides/search-and-lead-measurement/",
+      "h1": [
+        "Trace search visibility to a qualified conversation. M e a s u r e t h e s e a r c h . V e r i f y t h e i n q u i r y . R e v i e w t h e o p p o r t u n i t y ."
+      ],
+      "jsonLdGraphs": 1
+    },
+    {
+      "route": "/guides/web-project-planning/",
+      "title": "Website & Application Planning: Scope, Ownership & Failure | Kingdom Design House",
+      "description": "Prepare a website redesign or business application brief with workflow maps, CMS and data decisions, API failure handling, delivery checks and support boundaries.",
+      "canonical": "https://kingdomdesignhouse.com/guides/web-project-planning/",
+      "h1": [
+        "Scope the journey, data and operating responsibilities. M a p t h e j o u r n e y . D e f i n e t h e s c o p e . P l a n t h e h a n d o f f ."
+      ],
+      "jsonLdGraphs": 1
+    }
+  ],
+  "http": [
+    {
+      "route": "/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/about/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/ai-group/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/ai-group/services/ai-consulting/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/ai-group/services/ai-development/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/ai-group/services/ai-support/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/ai-group/solutions/ai-lead-assistant/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/case-studies/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/case-studies/daremd/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/case-studies/dermcare/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/case-studies/iin/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/case-studies/northwell/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/contact/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/guides/custom-ai-assistant-vs-chatbot/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/industries/healthcare-websites/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/locations/freeport-ny/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/network-group/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/network-group/services/network-design/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/network-group/services/network-optimization/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/network-group/services/network-support/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/pricing/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/services/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/web-group/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/web-group/services/digital-marketing/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/web-group/services/support/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/web-group/services/web-design/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/web-group/services/web-development/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/guides/business-network-review/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/guides/search-and-lead-measurement/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/guides/web-project-planning/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/web-group",
+      "status": 308,
+      "location": "/web-group/"
+    },
+    {
+      "route": "/case-studies/northwell-concept/",
+      "status": 308,
+      "location": "/case-studies/northwell/"
+    },
+    {
+      "route": "/ai-group/solutions/crm-automation/",
+      "status": 404,
+      "location": null
+    },
+    {
+      "route": "/seo-audit-missing-page/",
+      "status": 404,
+      "location": null
+    },
+    {
+      "route": "/mock-drafts/web-development/",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "limits": [
+    "HTML/schema assertions are not Google rich-result eligibility or indexing verification.",
+    "No field performance, browser layout, keyboard, SMTP, CRM or live chat delivery is validated by this script."
+  ]
+}
